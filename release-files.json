@@ -1,0 +1,6 @@
+[
+  "manifest.json", "background.js", "shared.js", "detector.js", "content.js", "chaos.js",
+  "host.css", "shadow-styles.js", "options.html", "options.js", "options.css",
+  "privacy.html", "LICENSE", "INSTALL.md",
+  "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png"
+]

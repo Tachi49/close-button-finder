@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-src http://localhost:*">
+  <title>Close Button Finder E2E</title>
+  <style>
+    body { min-height: 1400px; margin: 0; padding: 30px; font-family: sans-serif; }
+    .modal { position: relative; width: 440px; min-height: 180px; margin: 40px; padding: 30px; border: 2px solid #888; }
+    .modal-close { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; cursor: pointer; }
+    #standalone { position: fixed; left: 20px; bottom: 20px; width: 24px; height: 24px; cursor: pointer; }
+    iframe { display: block; width: 560px; height: 260px; margin: 30px 0; border: 2px solid #315; }
+    #select-target { display: block; width: 280px; margin: 30px; padding: 25px; background: #def; }
+  </style>
+</head>
+<body>
+  <h1>E2Eテストページ</h1>
+  <section class="modal" id="modal">
+    <button class="modal-close" aria-label="Close">×</button>
+    <h2>モーダル文脈</h2>
+  </section>
+  <button id="standalone" aria-label="Close">×</button>
+  <a id="select-target" href="#activated">選択テスト用リンク</a>
+  <iframe id="cross-frame" title="cross frame"></iframe>
+  <div id="dynamic-frame-slot"></div>
+  <script>
+    const port = new URLSearchParams(location.search).get('port');
+    document.getElementById('cross-frame').src = `http://localhost:${port}/frame.html`;
+    window.linkActivations = 0;
+    document.getElementById('select-target').addEventListener('click', () => { window.linkActivations += 1; });
+    window.addDynamicFrame = () => {
+      const frame = document.createElement('iframe');
+      frame.id = 'dynamic-frame';
+      frame.title = 'dynamic frame';
+      frame.src = `http://localhost:${port}/frame.html?dynamic=1`;
+      document.getElementById('dynamic-frame-slot').append(frame);
+      return new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+    };
+  </script>
+</body>
+</html>

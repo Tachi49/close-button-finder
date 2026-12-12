@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; padding: 20px; font-family: sans-serif; }
+    .popup { position: relative; min-height: 150px; padding: 20px; border: 2px solid #747; }
+    .close { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <section class="popup"><button class="close" aria-label="Close">×</button><p>別オリジンiframe</p></section>
+  <script>document.querySelector('.close').addEventListener('click', () => document.querySelector('.popup').remove());</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "kokoda-close-button-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development checks for the no-build Chrome extension",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node tests/run-tests.cjs && node tests/background-tests.cjs && node tests/release-tests.cjs && node tests/export-public-tests.cjs",
+    "test:browser": "node tests/capture-preview.cjs && node tests/review-regressions.cjs && node tests/review-close-regressions.cjs && node tests/review-keyboard-regressions.cjs && node tests/chaos-polish.cjs && node tests/options-preview.cjs && node tests/burst-slicing-regressions.cjs && node tests/animation-compositing-regressions.cjs",
+    "test:review:extension": "node tests/review-real-extension.cjs",
+    "test:review:modal": "node tests/review-modal-regressions.cjs",
+    "test:release:audit": "node tests/review-detection-regressions.cjs && node tests/options-focus-regressions.cjs && node tests/audit-viewport-regressions.cjs && node tests/hidden-modal-regressions.cjs && node tests/modal-order-regressions.cjs",
+    "test:shadow": "node tests/shadow-modal-regressions.cjs && node tests/shadow-safety-fallbacks.cjs && node tests/closed-slot-modal-regressions.cjs && node tests/modal-scan-regressions.cjs && node tests/modal-scan-scope-regressions.cjs",
+    "test:extension": "node tests/extension-e2e.cjs && node tests/ad-lab-e2e.cjs && node tests/detection-cadence-e2e.cjs",
+    "package:extension": "node tools/package-extension.cjs"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

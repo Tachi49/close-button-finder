@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "ここだ!! Close Button Finder",
+  "version": "1.0.0",
+  "minimum_chrome_version": "123",
+  "incognito": "not_allowed",
+  "description": "極小×を8方向から全力案内。押すのはあなた。",
+  "permissions": ["storage", "contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "閉じるボタン全力案内：通常",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html",
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*", "file:///*"],
+    "js": ["shared.js", "detector.js", "shadow-styles.js", "chaos.js", "content.js"], "css": ["host.css"],
+    "run_at": "document_idle", "all_frames": true, "match_about_blank": true
+  }],
+  "content_security_policy": { "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" }
+}

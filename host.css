@@ -1,0 +1,22 @@
+kokoda-finder-overlay {
+  all: initial !important; position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important; margin: 0 !important;
+  border: 0 !important; padding: 0 !important; background: transparent !important;
+  overflow: hidden !important; pointer-events: none !important; z-index: 2147483647 !important;
+}
+kokoda-finder-overlay::backdrop { display: none !important; pointer-events: none !important; }
+kokoda-finder-ui {
+  all: initial !important; position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important; margin: 0 !important;
+  border: 0 !important; padding: 0 !important; background: transparent !important;
+  overflow: visible !important; pointer-events: none !important; z-index: 2147483647 !important;
+}
+kokoda-finder-ui::backdrop { display: none !important; pointer-events: none !important; }
+kokoda-finder-chaos {
+  all: initial !important; position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important; margin: 0 !important;
+  border: 0 !important; padding: 0 !important; background: transparent !important;
+  overflow: hidden !important; pointer-events: none !important; z-index: 2147483647 !important;
+}
+kokoda-finder-chaos::backdrop { display: none !important; pointer-events: none !important; }
+[data-kokoda-cbf-hidden] { display: none !important; }

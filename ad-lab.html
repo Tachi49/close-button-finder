@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>広告耐久ラボ | ここだ!!</title>
+  <link rel="stylesheet" href="ad-lab.css"><script src="ad-lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><a href="ad-lab.html" class="logo">×<span>広告耐久ラボ<small>KOKODA / LOCAL TEST FIELD</small></span></a><a href="test.html">基本の×検出テスト ↗</a><span class="local">● ローカルの模擬広告</span></header>
+  <div class="layout">
+    <aside class="console">
+      <span class="eyebrow">CONTROL ROOM</span><h1>その広告、<br><em>自分で閉じよう。</em></h1>
+      <p>閉じる場所がなくても、拡張の「×を作る」で突破できるか試す実験場。</p>
+      <div class="scenario-list">
+        <button data-scenario="common"><b>01 よくある広告セット</b><small>記事内・追従バナー・右下ポップアップ</small></button>
+        <button data-scenario="modal"><b>02 極小×のモーダル</b><small>暗い背景ごと選んで隠せるか</small></button>
+        <button data-scenario="full"><b>03 全面クリック吸収</b><small>画面を覆う透明なクリック面／×なし</small></button>
+        <button data-scenario="drop"><b>04 スクロールで降り直す</b><small>スクロールごとに登場アニメをリセット</small></button>
+        <button data-scenario="mixed"><b>05 全部のせ</b><small>全面 → 降下 → バナーを順に攻略</small></button>
+      </div>
+      <button id="reset-lab" class="reset">広告と計測をリセット</button>
+      <p class="hint">各ボタンは広告を作り直します。Undoの検証中はシナリオを切り替えないでください。</p>
+      <details open><summary>操作の手順</summary><ol><li>拡張アイコンを押して強調モードへ。</li><li>「×を作る」→ 広告の余白を選択。</li><li>枠が一部だけなら「範囲を広げる」。</li><li>「ここに×を作る」→ 生成×を押す。</li><li>スクロール・下の本文ボタン・Undoを確認。</li></ol><p>選択中のEscは選択をキャンセル。それ以外のEsc、または右上の「緊急解除」で模擬広告を全部片付けます。</p></details>
+      <p class="hint">file://で開く場合は、拡張の詳細で「ファイルのURLへのアクセスを許可する」をON。広告は外部通信・別タブ・購入画面を開きません。</p>
+    </aside>
+    <main>
+      <div class="article-heading"><span class="eyebrow">THE UNINTERRUPTED JOURNAL</span><h2>ゆっくり読みたい。<br>ただ、それだけなのに。</h2><p>これはスクロールとクリックのためのダミー記事です。広告の挙動を見ながら、ページの下まで進んでください。</p><span class="pill">広告を消しても、記事は残る。</span></div>
+      <section class="article-section"><span class="section-number">01 / START</span><h3>まずは、普通にページを読む。</h3><p>記事の途中にバナー、画面の下には追従広告。右下からはポップアップ。よくある組み合わせを、すべて架空の広告で再現しました。</p><button class="article-action" data-article-click>本文のボタンを押す</button><p>押せた回数は右上の「本文」に表示されます。広告に吸われた場合は「広告」だけが増えます。</p></section>
+      <div id="inline-slot"></div>
+      <section class="article-section"><span class="section-number">02 / SCROLL</span><h3>今、上から何か降ってきましたか。</h3><p>「スクロールで降り直す」を選ぶと、ページが動くたびに同じ広告のアニメーションが先頭へ戻ります。スクロールを止めると、広告が上端に着地します。</p><p>生成×で正しい範囲を隠したあとは、何度スクロールしても表示されないことが期待結果です。広告側のリセット回数は増えても構いません。拡張が止めるのは表示であり、広告のJavaScriptではありません。</p><button class="article-action" data-article-click>ここでも本文をクリック</button></section>
+      <section class="article-section"><span class="section-number">03 / SELECT</span><h3>文字だけでなく、広告の範囲を選ぶ。</h3><p>カードの見出しだけを隠しても、背景や透明なクリック面が残ることがあります。「範囲を広げる」で、広告全体を囲む枠になっているか確認しましょう。</p><p>全面広告は画面の余白を選ぶと全体を選べます。モーダルは暗い背景を選ぶと、カードと背景をまとめて隠せます。</p></section>
+      <section class="article-section"><span class="section-number">04 / UNDO</span><h3>隠す。戻す。もう一度確かめる。</h3><p>拡張の「元に戻す」を押すと、最後に隠した広告が戻るはずです。全部のせなら順番に隠して、逆順に戻るかも確認できます。</p><p>拡張の強調を終了しても、隠した範囲は維持されます。拡張全体をOFFにすると復元されます。シナリオ切り替え・緊急解除はサイト自身によるDOMの作り直しなので、Undoの対象とは別です。</p><button class="article-action" data-article-click>いちばん下の本文ボタン</button></section>
+      <footer>END OF ARTICLE / ここまで読めたら、お疲れさまでした。<br>このページはoverflowやinertによるスクロールロックを使用していません。</footer>
+    </main>
+  </div>
+  <aside class="telemetry" aria-label="実験の状態">
+    <div><strong id="scenario-name">よくある広告セット</strong><button id="emergency">緊急解除</button></div>
+    <dl><div><dt>広告クリック</dt><dd id="ad-clicks">0</dd></div><div><dt>本文クリック</dt><dd id="article-clicks">0</dd></div><div><dt>降下リセット</dt><dd id="drop-resets">0</dd></div></dl>
+    <p id="ad-state">広告の表示状態を確認中</p><p id="lab-notice" role="status">拡張で「×を作る」を試してください。</p>
+  </aside>
+</body>
+</html>

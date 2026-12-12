@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ここだ!! Close Button Finder — 設定</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="shared.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body class="settings">
+  <header class="app">
+    <svg class="app-icon" viewBox="0 0 44 44" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
+      <path d="M8 16V12Q8 8 12 8H16M28 8H32Q36 8 36 12V16M36 28V32Q36 36 32 36H28M16 36H12Q8 36 8 32V28" opacity=".8"/><path d="m16.5 16.5 11 11m0-11-11 11" stroke-width="3.5"/>
+    </svg>
+    <div><h1>ここだ!!</h1><p lang="en">Close Button Finder</p></div>
+    <div class="master">
+      <span>拡張機能</span>
+      <button id="enabled" aria-label="拡張全体を有効にする" type="button" role="switch" aria-checked="true">ON</button>
+    </div>
+  </header>
+  <main>
+    <section id="offNotice" class="notice" hidden>
+      <h2>拡張機能は停止中です</h2>
+      <p>右上のスイッチをオンにすると、閉じるボタンの案内を再開します。</p>
+    </section>
+
+    <section class="panel">
+      <fieldset aria-describedby="levelHelp">
+        <legend>強調レベル</legend>
+        <p id="levelHelp">ツールバーのアイコンを押したときの表示を選びます。通常時は常に LEVEL 1 です。</p>
+        <div class="levels">
+          <label class="level">
+            <input type="radio" name="manualLevel" value="1">
+            <svg class="example" viewBox="-100 -60 200 120" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="-18" y="-18" width="36" height="36" rx="10" fill="white" stroke="#ff7132" class="sample-ring"/>
+                <path d="m-6-6 12 12M6-6-6 6" stroke="#172237"/>
+              </svg>
+            <span class="level-name"><span>LEVEL 1</span> 普通</span>
+            <small>枠とやわらかな光</small>
+          </label>
+          <label class="level">
+            <input type="radio" name="manualLevel" value="2">
+            <svg class="example" viewBox="-100 -60 200 120" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="-18" y="-18" width="36" height="36" rx="17" fill="white" stroke="url(#halo2)" class="sample-ring"/>
+                <path d="m-6-6 12 12M6-6-6 6" stroke="#172237"/>
+                <defs><linearGradient id="halo2" x2="1" y2="1"><stop stop-color="#09b6f2"/><stop offset=".55" stop-color="#3266ff"/><stop offset="1" stop-color="#aa49ed"/></linearGradient></defs>
+                <g><path transform="rotate(0)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(90)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(180)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(270)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/></g>
+              </svg>
+            <span class="level-name"><span>LEVEL 2</span> 派手</span>
+            <small>4方向の矢印と掛け声</small>
+          </label>
+          <label class="level">
+            <input type="radio" name="manualLevel" value="3">
+            <svg class="example" viewBox="-100 -60 200 120" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g fill="currentColor" class="sparks">
+                  <path d="M-54-33q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M56 14q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#9266ff"/>
+                  <circle cx="67" cy="-13" r="3" fill="#18b7e8"/><circle cx="-53" cy="16" r="2.7" fill="#3283fa"/>
+                  <path stroke="#a8bcff" stroke-width="4" d="M-82-8h15m-12 8h22M58 4h19m-15 7h8"/>
+                </g>
+                <rect x="-18" y="-18" width="36" height="36" rx="17" fill="white" stroke="url(#halo3)" class="sample-ring"/>
+                <path d="m-6-6 12 12M6-6-6 6" stroke="#172237"/>
+                <defs><linearGradient id="halo3" x2="1" y2="1"><stop stop-color="#09b6f2"/><stop offset=".55" stop-color="#3266ff"/><stop offset="1" stop-color="#aa49ed"/></linearGradient></defs>
+                <g><path transform="rotate(0)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(45)" stroke="#8050fa" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(90)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(135)" stroke="#8050fa" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(180)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(225)" stroke="#8050fa" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(270)" stroke="#1278f6" d="M-43 0H-27m-6-6 6 6-6 6"/>
+                  <path transform="rotate(315)" stroke="#8050fa" d="M-43 0H-27m-6-6 6 6-6 6"/></g>
+              </svg>
+            <span class="level-name"><span>LEVEL 3</span> カオス</span>
+            <small>8方向の矢印と弾幕</small>
+          </label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="chaosSettings">
+      <div class="setting-row">
+        <div><h2>コメント弾幕 <span class="tag">LEVEL 3</span></h2>
+        <p>用意されたコメントが画面を流れます。オフでも矢印とリングは残ります。</p></div>
+        <button id="commentsEnabled" aria-label="コメント弾幕" type="button" role="switch" aria-checked="true">ON</button>
+      </div>
+      <fieldset class="separated">
+        <legend class="sr-only">演出量（弾幕・紙吹雪）</legend>
+        <div class="setting-row">
+          <label for="barrageAmount" class="row-title">ピーク時の上限</label>
+          <div class="amount-number"><input id="barrageAmount" type="number" min="0" max="180" step="1" value="96" required inputmode="numeric" aria-describedby="amountHelp amountWarning amountSummary"><span>件</span></div>
+        </div>
+        <label class="sr-only" for="barrageAmountRange" id="amountHelp">弾幕量スライダー（0〜180件）</label>
+        <div class="range"><span>0</span>
+          <input id="barrageAmountRange" type="range" min="0" max="180" step="1" value="96" aria-describedby="amountHelp amountWarning amountSummary">
+          <span>180</span>
+        </div>
+        <div class="presets">
+          <label><input type="radio" name="barrageDensity" value="low"><span>少なめ <small>24</small></span></label>
+          <label><input type="radio" name="barrageDensity" value="medium"><span>標準 <small>96</small></span></label>
+          <label><input type="radio" name="barrageDensity" value="festival"><span>祭り <small>180</small></span></label>
+        </div>
+        <p id="amountSummary"></p>
+        <p id="amountWarning">0件で弾幕と紙吹雪が止まります。CPU や描画の負荷が気になるときは、量を減らすか、LEVEL 1 または「演出を静かにする」をお試しください。</p>
+      </fieldset>
+      <fieldset class="separated flow">
+        <legend class="sr-only">流し方</legend>
+        <span class="row-title" aria-hidden="true">流し方</span>
+        <div>
+          <label><input type="radio" name="barrageMode" value="burst"><span>発見時に全力<small>発見後10秒、作成・成功後は7秒</small></span></label>
+          <label><input type="radio" name="barrageMode" value="continuous"><span>ずっと全力<small>候補がある間は継続</small></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="detectionSettings">
+      <h2>判定頻度</h2>
+      <p id="detectionHelp">回数を減らすと CPU の負荷が下がる一方、新しい候補の表示が遅れることがあります。弾幕の量や速さは変わりません。</p>
+      <label class="setting-row separated" for="detectionRate">通常の判定頻度
+        <select id="detectionRate" aria-describedby="detectionHelp"><option value="1">毎秒1回</option><option value="2">毎秒2回</option><option value="5">毎秒5回</option><option value="10" selected>毎秒10回（初期値）</option></select>
+      </label>
+      <label class="setting-row separated" for="pointerDetectionRate">マウス移動中の判定頻度
+        <select id="pointerDetectionRate" aria-describedby="pointerHelp"><option value="0">移動中の追加判定を無効化</option><option value="2">毎秒2回</option><option value="4">毎秒4回</option><option value="8">毎秒8回</option><option value="16" selected>毎秒16回（初期値）</option></select>
+      </label>
+      <p id="pointerHelp">マウスの移動中だけ、選んだ頻度に切り替えます。停止から0.2秒後に通常に戻ります。「無効化」では常に通常の頻度です。スクロールへの追従や、押す直前の演出の退避は別に動作します。</p>
+    </section>
+
+    <section class="panel">
+      <h2>自動表示しないサイト</h2>
+      <p>登録したホスト名に完全一致するサイトで自動表示を止めます。除外中もアイコンを押せば強調できます。</p>
+      <ul id="excludedHosts" aria-live="polite"></ul>
+      <p id="emptyHosts" class="empty">除外サイトはありません。</p>
+    </section>
+
+    <section class="panel guide">
+      <h2>使い方</h2>
+      <ol>
+        <li>Chrome の拡張機能メニューから「ここだ!!」をツールバーに固定します。</li>
+        <li>アイコンを押すとそのタブだけ強調し、もう一度押すと通常に戻ります。</li>
+        <li>アイコンの右クリックで、×の作成、元に戻す操作、サイト除外、全体のオン・オフができます。</li>
+        <li>全体をオフにすると、探索と強調、範囲選択が止まり、手動で隠した範囲も元に戻ります。</li>
+      </ol>
+    </section>
+
+    <section class="panel guide">
+      <h2>プライバシーと保存データ</h2>
+      <p>閉じる候補のテキスト・属性・位置はページ内で処理します。このブラウザーに保存するのは設定と除外したホスト名だけです。ページ内容、入力値、URL 全体、閲覧履歴は保存・外部送信しません。</p>
+      <p>クラウド同期・解析・広告配信は行いません。シークレットモードでは動作しません。</p>
+      <p><a href="privacy.html">プライバシーポリシー・権限と保存期間</a></p>
+      <div class="separated">
+        <button id="resetSettings" type="button">保存設定を削除して停止</button>
+        <p>除外リストと設定を初期化し、拡張全体をオフにします。接続中のページで手動非表示も取り消します。</p>
+      </div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <footer>ここだ!! Close Button Finder</footer>
+</body>
+</html>

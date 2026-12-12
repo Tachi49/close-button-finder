@@ -1,0 +1,27 @@
+# Dependencies and generated output
+node_modules/
+dist/
+screenshots/
+output/
+tests/preview.html
+__pycache__/
+*.log
+
+# Local backups and audit scratch files
+.review-backups/
+.audit*
+
+# Secrets and packaged keys
+.env
+.env.*
+*.pem
+*.key
+*.crx
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Agent work notes
+REPORT.md
+TASK.md
