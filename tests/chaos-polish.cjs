@@ -21,18 +21,30 @@ const root = path.resolve(__dirname, '..');
         count: nodes.length, minFont: Math.min(...nodes.map(node => parseFloat(getComputedStyle(node).fontSize))),
         waves: new Set(nodes.map(node => node.parentElement)).size,
         moving: nodes.every(node => node.parentElement.getAnimations().some(a => a.animationName === 'danmaku-cross')),
+        frontMin: Math.min(...nodes.filter(node => node.dataset.role !== 'sub').map(node => parseFloat(node.style.fontSize))),
         legible: nodes.every(node => {
           const style = getComputedStyle(node);
-          return style.textShadow === 'none' && style.webkitTextStrokeWidth === '0px'
-            && parseInt(style.fontWeight) >= 700 && style.backgroundColor === 'rgb(16, 25, 45)';
+          const role = node.dataset.role;
+          if (parseInt(style.fontWeight) < 700 || style.backdropFilter !== 'none' || style.pointerEvents !== 'none') return false;
+          if (['clean', 'hero', 'cheer'].includes(role)) {
+            if (style.webkitTextStrokeWidth !== '0px' || style.textShadow !== 'none' || style.borderRadius !== '999px') return false;
+            if (role === 'clean') return style.color === 'rgb(8, 85, 196)' &&
+              getComputedStyle(node, '::before').backgroundColor === 'rgb(11, 99, 246)';
+            return style.backgroundImage.includes('linear-gradient') && style.color === 'rgb(255, 255, 255)';
+          }
+          const widths = { plain: 3.6, sub: 2.8, tint: 3.4 };
+          return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+            style.paintOrder.startsWith('stroke') && parseFloat(style.webkitTextStrokeWidth) === widths[role] &&
+            (role === 'sub' ? style.opacity === '0.74' && style.textShadow === 'none' : style.opacity === '1');
         }),
         colors: new Set(nodes.map(node => getComputedStyle(node).color)).size,
         positions: new Set(nodes.map(node => node.style.top)).size,
         words: new Set(nodes.map(node => node.textContent)).size
       }));
       assert.ok(metrics.count > 60 && metrics.count <= 180);
-      assert.ok(metrics.minFont >= (screen.dpr === 1 ? 48 : 28), 'high DPI must not shrink text');
-      assert.ok(metrics.legible, 'bold text on dark backing without layered shadows or strokes');
+      assert.ok(metrics.frontMin >= (screen.dpr === 1 ? 48 : 28), 'high DPI must not shrink foreground text');
+      assert.ok(metrics.minFont >= (screen.dpr === 1 ? 44 : 26), 'far layer stays readable');
+      assert.ok(metrics.legible, 'outlined lettering or highlighted badge');
       assert.ok(metrics.moving && metrics.waves < metrics.count / 2, 'comments share horizontal animation');
       assert.ok(metrics.colors >= 4 && metrics.positions > 10 && metrics.words > 10);
       const captions = await page.locator('kokoda-finder-overlay .caption').evaluateAll(nodes => nodes.map(node => ({ text: node.textContent, x: node.style.getPropertyValue('--caption-x') })));
@@ -131,6 +143,74 @@ const root = path.resolve(__dirname, '..');
     assert.ok(custom.festival > 17);
     assert.ok(custom.trimmed <= 6 && custom.paper <= 12 && custom.bounded && custom.zero);
     assert.equal(custom.peak, 17); assert.equal(custom.one, 1); assert.equal(custom.timers, 0);
+    // Use the real event dictionaries. Vary batch size without sleeping or
+    // measuring compositor timing. Every depth still uses one transform per batch.
+    const design = await page.evaluate(() => {
+      const breakdown = [];
+      for (const kind of ['found', 'created', 'success', 'undo', 'tiny', 'edge', 'many']) {
+        const c = new KokodaChaos.ChaosController();
+        c.start({ barrageAmount: 180 });
+        c.event(['tiny', 'edge', 'many'].includes(kind) ? 'found' : kind, { [kind]: true });
+        c.stopStream();
+        c.cancelSlices();
+        let n = 0;
+        while (c.comments.size < 180) {
+          c.emissions = [];
+          c.emitBatch(c.peakWords, [11, 3, 12, 7, 5, 2][n++ % 6]);
+          if (n > 60) throw new Error('Wave stalled');
+        }
+        const counts = { plain: 0, sub: 0, tint: 0, clean: 0, hero: 0, cheer: 0 };
+        let valid = true;
+        for (const el of c.comments) {
+          const role = el.dataset.role;
+          counts[role]++;
+          const wave = el.parentElement;
+          const rear = role === 'sub';
+          const seconds = wave.getAnimations()[0].effect.getTiming().duration / 1000;
+          const speed = parseFloat(wave.style.width) / seconds;
+          valid &&= wave.classList.contains('wave-back') === rear &&
+            (speed < 30) === rear &&
+            (parseInt(getComputedStyle(wave).zIndex) === 1) === rear &&
+            (parseFloat(el.style.fontSize) < Math.round(c.baseSize())) === rear;
+          if (role === 'cheer') valid &&= kind === 'success' && ['大勝利🎉', 'ナイスクリック👏'].includes(el.textContent);
+          if (['ちっさｗｗｗ', '888888888888', 'いやもう分かったわ', '米粒サイズ', 'お見事'].includes(el.textContent)) valid &&= rear;
+          if (['いたぞおおおお！！', '圧倒的ご案内'].includes(el.textContent)) valid &&= role === 'hero';
+          if (['本日の主役：×', 'ないなら作る。', '×祭り開催中！'].includes(el.textContent)) valid &&= role === 'clean';
+        }
+        c.stop();
+        breakdown.push({ kind, counts, valid, timers: c.timers.size });
+      }
+      return breakdown;
+    });
+    for (const { kind, counts, valid, timers } of design) {
+      assert.ok(valid && !timers, JSON.stringify({ kind, counts, valid, timers }));
+      assert.ok(counts.plain >= 82 && counts.plain <= 98 && counts.sub >= 38 && counts.sub <= 52, JSON.stringify(counts));
+      assert.ok(counts.tint >= 8 && counts.tint <= 11 && counts.clean > 0 && counts.hero > 0);
+      const badges = counts.clean + counts.hero + counts.cheer;
+      assert.ok(badges >= 33 && badges <= 40);
+      assert.equal(counts.cheer > 0, kind === 'success');
+    }
+    results.push({ design });
+    // Simulate an already occupied right edge without reading a live animation.
+    const busy = await page.evaluate(() => {
+      const c = new KokodaChaos.ChaosController();
+      c.start({ barrageAmount: 180 });
+      for (const y of c.availableRows()) {
+        c.rowEnds.set(y, { time: performance.now(), end: 144, speed: 0, word: '本日の主役：×' });
+      }
+      c.emitBatch(c.peakWords, 1);
+      const [item] = c.comments;
+      const x = parseFloat(item.style.left) + 105;
+      const word = item.textContent;
+      const wave = item.parentElement;
+      const travel = wave.getAnimations()[0].effect.getTiming().duration;
+      const exit = parseFloat(wave.style.width);
+      c.stop();
+      return { x, word, travel, exit, timers: c.timers.size };
+    });
+    assert.equal(busy.x, 144);
+    assert.notEqual(busy.word, '本日の主役：×');
+    assert.ok(busy.exit > busy.x + 20 && busy.travel > 4800 && busy.travel <= 7001 && !busy.timers);
     // Count operations, not wall time. Simulate several peak windows without
     // waiting for CSS motion, then exercise stationary and moving targets.
     const waves = await page.evaluate(async () => {
@@ -141,7 +221,7 @@ const root = path.resolve(__dirname, '..');
       c.peakUntil = Date.now() + 4500;
       const observer = new MutationObserver(() => {});
       observer.observe(c.layer, { childList: true });
-      const words = ['発見', 'ここだ!!'];
+      const words = c.peakWords;
       for (let i = 0; i < 15; i++) {
         if (i === 7 || i === 14) c.emissions = [];
         c.emitBatch(words, 12);

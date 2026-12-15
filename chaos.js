@@ -2,19 +2,54 @@
   'use strict';
   if (globalThis.KokodaChaos) return;
 
-  const COMMON = ['いたぞおおおお！！', 'ここだああああ', '本日の主役：×', '見つかってますよ', 'そこです！！', '全員注目！！', 'ここ👇', '発見しました👀', '逃がさないぞ×', 'こちらが出口です🚪', '主役のお出ましだ！', '視線をこちらへ！！', '閉じるチャンス到来', '×さん出番です', '出口、確保！', '大注目の小さな×', 'ここまで案内する必要ある？', 'いやもう分かったわ', '見える！見えるぞ！', '圧倒的ご案内', '全力で指差し中👉'];
-  const TINY = ['ちっさｗｗｗ', '米粒サイズ', '押させる気ある！？', '拡大鏡いるやつ', 'ミクロの世界からこんにちは🔬', '小さすぎて逆に目立つ', 'そこに×があるんです', '豆粒、発見！'];
-  const EDGE = ['端に隠れるな！', 'そこにいたのか', '隅っこで何してる', '画面の端までご案内👉', '端っこの主役', 'すみっこ発見隊'];
-  const MANY = ['×祭り開催中！', 'まだいるぞｗ', '選び放題じゃん', '×の大集合！', '閉じる場所、豊作です', 'こっちにもいた👀'];
-  const CREATED = ['ないなら作る。', 'DIY ×', '閉じるボタン、現地調達', '自分で用意するスタイル', '特製×、できました🛠️', '大きな×をお届け！', '出口を増設しました', '本日開店！閉じるボタン'];
-  const SUCCESS = ['消えた！！', '888888888888', 'お見事', '任務完了', 'ナイスクリック👏', '大勝利🎉', '閉幕！！', 'お疲れさまでした！', '拍手ーーーー！！', '8888888888888888'];
-  const UNDO = ['おかえり', '復活した！', '戻せるの大事', 'ただいま！', 'アンコール👏', 'もう一度こんにちは'];
+  // Keep the words and their meaning together. Only these named lines can be badges.
+  function phrases(main, sub, badges) {
+    const titles = Object.keys(badges);
+    return { main, sub, badges, titles, all: [...main, ...sub, ...titles] };
+  }
+
+  const COMMON = phrases(
+    ['ここだああああ', '見つかってますよ', 'そこです！！', '全員注目！！', 'ここ👇', '発見しました👀', '逃がさないぞ×', 'こちらが出口です🚪', '視線をこちらへ！！', '閉じるチャンス到来', '出口、確保！', '全力で指差し中👉'],
+    ['ここまで案内する必要ある？', 'いやもう分かったわ', '見える！見えるぞ！', '×さん出番です', '大注目の小さな×'],
+    { '本日の主役：×': 'clean', 'いたぞおおおお！！': 'hero', '主役のお出ましだ！': 'clean', '圧倒的ご案内': 'hero' }
+  );
+  const TINY = phrases(
+    ['押させる気ある！？', 'ミクロの世界からこんにちは🔬', 'そこに×があるんです'],
+    ['ちっさｗｗｗ', '米粒サイズ', '拡大鏡いるやつ'],
+    { '小さすぎて逆に目立つ': 'clean', '豆粒、発見！': 'hero' }
+  );
+  const EDGE = phrases(
+    ['端に隠れるな！', '画面の端までご案内👉'], ['そこにいたのか', '隅っこで何してる'],
+    { '端っこの主役': 'clean', 'すみっこ発見隊': 'hero' }
+  );
+  const MANY = phrases(
+    ['閉じる場所、豊作です', 'こっちにもいた👀'], ['まだいるぞｗ', '選び放題じゃん'],
+    { '×祭り開催中！': 'clean', '×の大集合！': 'hero' }
+  );
+  const CREATED = phrases(
+    ['閉じるボタン、現地調達', '大きな×をお届け！', '出口を増設しました'],
+    ['DIY ×', '自分で用意するスタイル', '本日開店！閉じるボタン'],
+    { 'ないなら作る。': 'clean', '特製×、できました🛠️': 'hero' }
+  );
+  const SUCCESS = phrases(
+    ['消えた！！', '任務完了', '閉幕！！', '拍手ーーーー！！'],
+    ['888888888888', 'お見事', 'お疲れさまでした！', '8888888888888888'],
+    { 'ナイスクリック👏': 'cheer', '大勝利🎉': 'cheer' }
+  );
+  const UNDO = phrases(
+    ['おかえり', 'ただいま！'], ['戻せるの大事', 'もう一度こんにちは'],
+    { 'アンコール👏': 'clean', '復活した！': 'hero' }
+  );
+  function withCommon(words) {
+    return words === COMMON ? words : phrases([...words.main, ...COMMON.main],
+      [...words.sub, ...COMMON.sub], { ...words.badges, ...COMMON.badges });
+  }
+
   const CAPTIONS = ['ここ!!', '閉じる!!', 'ここだ!!', '押せ!!', 'ここ👇', '注目👀', '発見!!', 'これだ!!', '出口!!', 'ココです!', '狙い目!!', 'こちら👉'];
   const COURTESY = ['どうぞ🫲', 'ここ👇', 'お任せします🫲', 'そっと、どうぞ。', 'あとはお好きに👌', 'こちらです👉'];
   // An event's initial comments are added in slices, not in one frame (one large batch caused a long frame).
   const BURST_SLICES = 4;
-  const MULTIPLE = [...COMMON, ...MANY];
-  const INKS = ['#ffffff', '#ffe797', '#90f6e3', '#ffc9e2', '#afd9ff'];
+  const MULTIPLE = withCommon(MANY);
   const BURST_SLICE_MS = 100;
   const captionRandom = createRandom(Number(globalThis.__KOKODA_TEST_SEED__));
   function captionSet() {
@@ -54,6 +89,8 @@
       this.lanes = [];
       this.protectedBands = [];
       this.rowEnds = new Map();
+      this.depthBalance = 0;
+      this.frontSlot = 0;
       this.sliceTimers = new Set();
       this.waveTimers = new Map();
       this.timers = new Set();
@@ -232,10 +269,10 @@
       const words = kind === 'created' ? CREATED : kind === 'success' ? SUCCESS : kind === 'undo' ? UNDO
         : details.tiny ? TINY : details.edge ? EDGE : details.many ? MANY : COMMON;
       if (!['found', 'created', 'success', 'undo', 'iframe-found'].includes(kind)) return;
-      this.peakWords = [...words, ...COMMON];
+      this.peakWords = withCommon(words);
       this.peakUntil = Date.now() + (kind === 'undo' ? 2000 : 4500);
       this.burstUntil = Math.max(this.burstUntil, Date.now() + (kind === 'found' ? 10000 : 7000));
-      if (kind !== 'iframe-found') this.showHeadline(this.pick(words), kind);
+      if (kind !== 'iframe-found') this.showHeadline(this.pick(words.all), kind);
       const density = this.density();
       this.queueBurst(words, kind === 'undo' ? Math.ceil(density.burst / 2) : density.burst);
       if (kind === 'success') this.confetti();
@@ -367,7 +404,7 @@
       const base = this.baseSize();
       const usable = Math.max(1, innerHeight - 150);
       const count = Math.max(3, Math.min(24, Math.floor(usable / (base * 1.7))));
-      const margin = Math.ceil(base * 1.11) + 3;
+      const margin = Math.ceil(base * 1.13) + 3;
       const rows = [];
       for (let lane = 0; lane < count; lane++) {
         const y = 32 + (lane + .5) * usable / count;
@@ -462,42 +499,82 @@
       if (!this.settings.commentsEnabled || !this.layer || !this.canMove()) return;
       const available = this.capacity(maximum);
       if (!available) return;
-      // One detached wave, one transform and one fallback timer for this slice.
+      // A whole wave shares one depth, transform and fallback timer. Account for
+      // varying batch sizes in comments, not waves: one rear for every three front.
       const base = this.baseSize();
       const rows = this.availableRows();
       if (!rows.length) return;
+      const rear = this.depthBalance >= available;
+      this.depthBalance += available * (rear ? -3 : 1);
       const wave = document.createElement('div');
-      wave.className = 'wave';
+      wave.className = rear ? 'wave wave-back' : 'wave';
       const width = innerWidth;
       const time = performance.now();
-      wave.style.animationDuration = (steady ? 5.2 + this.random() * .3 : 4.8 + this.random() * .4).toFixed(2) + 's';
+      // Keep a constant speed within each layer. Busy rows can extend the
+      // approach off-screen, rather than stacking late arrivals at the edge.
+      const duration = (steady ? 5.45 : 4.8) * (rear ? 1.15 : 1);
+      const startEdge = steady ? 105 : 122;
+      const runOut = 4 + 16 * base * 100 / width;
+      const speed = (startEdge + runOut) / (duration * 1000);
+      const limit = startEdge + speed * 2200;
+      let farthest = startEdge;
+      // Separate paths prevent the faster letters overtaking the quieter replies.
+      const lanes = rows.length < 4 ? rows : rows.filter((_, i) => (i % 4 === 2) === rear);
       for (let index = 0; index < available; index++) {
-        const y = this.nextRow(rows);
+        // 15 foreground entries per 20: 10 plain, 1 tinted, 4 badges.
+        const slot = rear ? -1 : this.frontSlot++ % 15;
+        const badge = slot === 0 || slot === 4 || slot === 8 || slot === 12;
+        const pool = rear ? 'sub' : badge ? 'titles' : 'main';
+        const start = steady ? 95 + this.random() * 4 :
+          (this.settings.barrageAmount > 120 ? 8 : 28) + this.random() * 48;
+        const { y, x } = this.place(lanes, time, start, limit);
+        farthest = Math.max(farthest, x);
+        const word = this.pick(words[pool], COMMON[pool], this.rowEnds.get(y)?.word);
+        const role = rear ? 'sub' : badge ? (words.badges[word] || COMMON.badges[word]) : slot === 6 ? 'tint' : 'plain';
         const comment = document.createElement('span');
         comment.className = 'danmaku';
-        comment.textContent = this.pick(words);
-        const size = Math.round(base * (.95 + this.random() * .16));
+        comment.dataset.role = role;
+        comment.textContent = word;
+        const scale = rear ? .86 : badge ? 1.07 : 1;
+        const size = Math.round(base * (scale + this.random() * .06));
         comment.style.fontSize = size + 'px';
-        comment.style.top = (y + this.random() * 6 - 3).toFixed(2) + 'px';
-        // Estimate the last phrase's trailing edge in viewport units. This
-        // avoids measuring text or reading layout. On saturated rows, spread
-        // overflow across the screen instead of piling it up at the right.
-        const previous = this.rowEnds.get(y);
-        const free = previous ? previous.end - (time - previous.time) * .027 : 0;
-        const start = steady ? 90 + this.random() * 8 : 46 + this.random() * 14;
-        const x = free <= 102 ? Math.max(start, free) : 65 + this.random() * 35;
-        const length = (comment.textContent.length + 1.6) * size * 100 / width;
-        this.rowEnds.set(y, { time, end: Math.max(free, x + length) });
+        comment.style.top = y.toFixed(2) + 'px';
+        // Reserve the badge padding, dot and a small gap. Use equivalent em
+        // widths for narrow digits and emoji without a synchronous layout read.
+        let units = role === 'clean' ? 2.8 : badge ? 2.2 : .8;
+        for (const glyph of word) units += glyph === '\ufe0f' ? 0 : glyph <= '~' ? .63 : 1.04;
+        const length = units * size * 100 / width;
+        this.rowEnds.set(y, { time, end: x + length, speed, word });
         comment.style.left = (x - 105).toFixed(2) + 'vw';
-        comment.style.color = INKS[Math.floor(this.random() * INKS.length)];
         wave.append(comment);
         this.comments.add(comment);
       }
-      if (!wave.childElementCount) return;
+      const distance = farthest + runOut;
+      const travelMs = Math.ceil(distance / speed);
+      wave.style.width = distance + 'vw';
+      wave.style.animationDuration = travelMs + 'ms';
       const now = Date.now();
       for (let i = 0; i < wave.childElementCount; i++) this.emissions.push(now);
       this.layer.append(wave);
-      this.waveTimers.set(wave, this.setTimer(() => this.removeWave(wave), 7000));
+      this.waveTimers.set(wave, this.setTimer(() => this.removeWave(wave), Math.max(7000, travelMs + 500)));
+    }
+
+    // Prefer a free random row. If all are busy, follow the shortest queue.
+    place(rows, time, start, limit) {
+      const offset = Math.floor(this.random() * rows.length);
+      let y = rows[offset];
+      let best = Infinity;
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[(i + offset) % rows.length];
+        const last = this.rowEnds.get(row);
+        const free = last ? last.end - (time - last.time) * last.speed : 0;
+        if (free <= start) return { y: row, x: start };
+        if (free < best) {
+          best = free;
+          y = row;
+        }
+      }
+      return { y, x: Math.min(limit, best) };
     }
 
     // Up to the requested count within the on-screen maximum and the comments-per-second limit,
@@ -513,10 +590,12 @@
         density.perSecond - recent - this.reserved));
     }
 
-    pick(words) {
-      const candidates = words.filter(word => !this.recent.includes(word));
-      const source = candidates.length ? candidates : words;
-      const word = source[Math.floor(this.random() * source.length)] || COMMON[0];
+    pick(words, fallback, previous) {
+      const fresh = word => word !== previous && !this.recent.includes(word);
+      let candidates = words.filter(fresh);
+      if (!candidates.length && fallback) candidates = fallback.filter(fresh);
+      const source = candidates.length ? candidates : words.filter(word => word !== previous);
+      const word = source[Math.floor(this.random() * source.length)] || COMMON.main[0];
       this.recent.push(word);
       if (this.recent.length > 5) this.recent.shift();
       return word;
@@ -542,6 +621,8 @@
       this.comments.clear();
       this.lanes = [];
       this.rowEnds.clear();
+      this.depthBalance = 0;
+      this.frontSlot = 0;
     }
 
     showHeadline(text, type) {

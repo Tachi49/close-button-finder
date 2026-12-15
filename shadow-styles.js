@@ -326,7 +326,7 @@
 *, *::before, *::after { box-sizing: border-box; pointer-events: none !important; }
 .chaos-layer { position: fixed; inset: 0; overflow: hidden; contain: strict; font-family: system-ui, 'Yu Gothic UI', Meiryo, sans-serif; }
 .accents { position: absolute; inset: 0; z-index: 4; }
-/* Share horizontal motion; intrinsic width lets even the longest phrase exit fully. */
+/* A single compositor animation per wave. Children stay on its painted layer. */
 .wave {
   position: absolute;
   display: grid;
@@ -338,17 +338,64 @@
   left: 105vw;
   animation: danmaku-cross linear forwards;
 }
+.wave-back { z-index: 1; }
 .danmaku {
   position: relative;
   grid-area: 1 / 1;
   white-space: nowrap;
-  background: #10192d;
-  border-radius: .48em;
-  padding: .15em .45em .21em;
-  font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: .015em;
   translate: 0 -50%;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: .03em;
+  color: #fff;
+  -webkit-text-stroke: 3.6px #102347;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 5px rgba(16, 35, 71, .34);
+}
+.danmaku[data-role="sub"] {
+  font-weight: 700;
+  color: #e6f0ff;
+  opacity: .74;
+  -webkit-text-stroke: 2.8px #1e355e;
+  text-shadow: none;
+}
+.danmaku[data-role="tint"] {
+  color: #dbeafe;
+  -webkit-text-stroke-width: 3.4px;
+}
+.danmaku:is([data-role="clean"], [data-role="hero"], [data-role="cheer"]) {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  letter-spacing: .015em;
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  border-radius: 999px;
+  padding: .2em .74em .24em;
+}
+.danmaku[data-role="clean"] {
+  letter-spacing: .01em;
+  padding: .18em .68em .22em .52em;
+  background: rgba(255, 255, 255, .96);
+  color: #0855c4;
+  border-color: rgba(11, 99, 246, .28);
+  box-shadow: 0 3px 10px rgba(12, 34, 74, .2);
+}
+.danmaku[data-role="clean"]::before {
+  content: "";
+  display: inline-block;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: #0b63f6;
+  margin-right: .42em;
+  vertical-align: .12em;
+}
+.danmaku[data-role="hero"] {
+  background: linear-gradient(135deg, #0b63f6, #5b42f3);
+  box-shadow: 0 4px 14px rgba(11, 99, 246, .38);
+}
+.danmaku[data-role="cheer"] {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, .36);
 }
 .headline {
   position: fixed;
@@ -405,7 +452,7 @@
 }
 :host([data-quiet]) .chaos-layer,
 :host([data-selecting]) .chaos-layer { display: none; }
-@keyframes danmaku-cross { to { transform: translate3d(calc(-120vw - 100%), 0, 0); } }
+@keyframes danmaku-cross { to { transform: translate3d(-100%, 0, 0); } }
 @keyframes headline-in { from { opacity: 0; scale: .76; } to { opacity: 1; scale: 1; } }
 @keyframes headline-out { to { opacity: 0; scale: 1.08; } }
 @keyframes courtesy-in { from { opacity: 0; translate: 0 7px; } }
