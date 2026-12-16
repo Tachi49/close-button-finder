@@ -6,7 +6,7 @@
 
 閉じるボタンが見つからない場合は、範囲を選んで大きな「×」を作れます。作った「×」を押すと、選んだ範囲だけが隠れます。「元に戻す」で再表示できます。
 
-**1.0.0 / デスクトップ版 Google Chrome™ 123 以降 / Manifest V3**
+**1.0.1 / デスクトップ版 Google Chrome™ 123 以降 / Manifest V3**
 
 GitHub での初回配布版は **1.0.0** です。変更履歴や検証レポートの **2.x** は、初回配布より前の開発版を指します。
 
@@ -47,10 +47,10 @@ GitHub の ZIP は **開発・検証用** です。Chrome Web Store では配布
 
 配布用 ZIP には、拡張機能本体、アイコン、導入手順、プライバシーポリシー、ライセンスが入っています。外部ライブラリのインストールやビルドは不要です。
 
-1. [Releases](https://github.com/Tachi49/close-button-finder/releases) の **Assets** から次の 2 ファイルを同じフォルダーにダウンロードします。別のバージョンを使う場合は、ファイル名とコマンドの `1.0.0` を実際のバージョン番号に置き換えてください。
+1. [Releases](https://github.com/Tachi49/close-button-finder/releases) の **Assets** から次の 2 ファイルを同じフォルダーにダウンロードします。別のバージョンを使う場合は、ファイル名とコマンドの `1.0.1` を実際のバージョン番号に置き換えてください。
 
-   - `kokoda-close-button-finder-1.0.0.zip`（拡張機能）
-   - `kokoda-close-button-finder-1.0.0.zip.sha256`（照合用）
+   - `kokoda-close-button-finder-1.0.1.zip`（拡張機能）
+   - `kokoda-close-button-finder-1.0.1.zip.sha256`（照合用）
 
 2. ダウンロード先のフォルダーで ZIP の SHA-256 を照合します。**一致しない場合は使用を中止してください。** 配布元で ZIP と `.sha256` の両方が差し替えられた場合、この照合だけでは検出できません。
 
@@ -60,20 +60,20 @@ GitHub の ZIP は **開発・検証用** です。Chrome Web Store では配布
    **Windows（PowerShell）** では、次の結果が `True` なら一致しています。
 
    ```powershell
-   $expected = (Get-Content .\kokoda-close-button-finder-1.0.0.zip.sha256).Split(' ')[0]
-   (Get-FileHash .\kokoda-close-button-finder-1.0.0.zip -Algorithm SHA256).Hash -eq $expected
+   $expected = (Get-Content .\kokoda-close-button-finder-1.0.1.zip.sha256).Split(' ')[0]
+   (Get-FileHash .\kokoda-close-button-finder-1.0.1.zip -Algorithm SHA256).Hash -eq $expected
    ```
 
    **macOS** では、次のコマンドで `OK` と表示されることを確認します。
 
    ```sh
-   shasum -a 256 -c kokoda-close-button-finder-1.0.0.zip.sha256
+   shasum -a 256 -c kokoda-close-button-finder-1.0.1.zip.sha256
    ```
 
    **Linux** では、次のコマンドで `OK` と表示されることを確認します。
 
    ```sh
-   sha256sum -c kokoda-close-button-finder-1.0.0.zip.sha256
+   sha256sum -c kokoda-close-button-finder-1.0.1.zip.sha256
    ```
 
    </details>
@@ -92,7 +92,7 @@ GitHub の ZIP は **開発・検証用** です。Chrome Web Store では配布
 
 ### 更新
 
-同じフォルダーの中身を新しいバージョンに入れ替え、`chrome://extensions` で拡張機能の再読み込みボタンを押します。その後、開いているページも再読み込みしてください。
+今の拡張機能を読み込んでいるフォルダーの中身を新しいバージョンに入れ替えます。`chrome://extensions` で「デベロッパーモード」がオンになっていることを確認し、「ここだ!! Close Button Finder」の再読み込みボタンを押します。新しいバージョンが表示されたら、開いているページも再読み込みしてください。
 
 同じ拡張機能を更新すると、保存済みの設定と全体のオン・オフ状態を引き継ぎます。判定頻度は未設定の項目にだけ初期値を使います。開発版で弾幕量を「少なめ」「多め」「祭り」に設定していた場合、ピーク時の上限はそれぞれ 24 件、96 件、180 件になります。
 

@@ -113,7 +113,7 @@ test('detection preferences migrate without changing OFF or accepting non-enum v
 test('Manifest V3 uses action click, service worker, options page, and required permissions', () => {
   const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json')));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
   assert.equal(manifest.action.default_popup, undefined);
   assert.equal(manifest.background.service_worker, 'background.js');
   assert.equal(manifest.options_page, 'options.html');

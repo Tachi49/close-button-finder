@@ -16,7 +16,8 @@ const { chromium, browserOptions } = require('../tests/browser.cjs');
     await page.setContent('<!doctype html><meta charset="utf-8">' + mark);
     await page.addStyleTag({ path: path.join(root, 'options.css') });
     await page.addStyleTag({ content: `
-      html, body { background: transparent; margin: 0; padding: 0; width: 100%; }
+      /* Match the specificity of the settings page canvas in options.css. */
+      :root, body { background: transparent; margin: 0; padding: 0; width: 100%; }
       .app-icon { display: block; width: 100vw; height: 100vh; box-shadow: none; }
       @media (max-width: 20px) {
         .app-icon path:first-child { stroke-width: 3px; }

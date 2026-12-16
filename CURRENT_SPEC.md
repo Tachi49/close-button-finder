@@ -2,14 +2,16 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 対象バージョン | 1.0.0（GitHub 初回配布用） |
-| 仕様確認日 | 2026-12-12（[開発版の監査と再確認](docs/AUDIT_2.5.0.md)） |
+| 対象バージョン | 1.0.1 |
+| 仕様確認日 | 2026-12-16（[開発版の監査と再確認](docs/AUDIT_2.5.0.md)） |
 | 設定スキーマ | 5 |
 | 対象環境 | Chrome 123以降、通常のブラウザープロファイル |
 | 提供者・ライセンス | Tachi / MIT License |
 | 本書の根拠 | 作業フォルダーの実コード、設定画面、配布ファイル一覧、既存の検証記録 |
 
 本書は実装済みの機能を記録する。広告を自動で消す拡張ではなく、閉じるボタン候補を案内し、必要なときはユーザーが選んだ範囲に押しやすい×を作る。通常は控えめ、手動で呼び出すと大げさな演出を行う。
+
+1.0.1 では、Chrome の拡張機能一覧とツールバーでアイコンの四隅が白く見える問題を修正した。1.0.0 から機能・権限・保存形式の変更はない。
 
 1.0.0 は開発版 2.4.2 以降の修正をまとめた GitHub 初回配布用の版。生成×の配置、非表示失敗時の案内、キーボードによる範囲選択、入力欄の除外、モーダル、小画面、フォーカス、描画負荷に関する改善を含む。設定値・権限・保存形式は維持する。第9節の過去の測定には、公開用の番号に切り替える前の開発版の番号を使う。
 
@@ -44,7 +46,7 @@ Manifest V3、Chrome 123以降、HTML/CSS/JavaScript、ビルド不要、配布�
 | [shadow-styles.js](shadow-styles.js) | 個別装飾、操作UI、全画面演出のShadow DOM用CSS | 含む |
 | [options.html](options.html) / [options.js](options.js) / [options.css](options.css) | 独立した設定画面 | 含む |
 | [privacy.html](privacy.html) / [INSTALL.md](INSTALL.md) / [LICENSE](LICENSE) | プライバシー、導入案内、ライセンス | 含む |
-| icons/icon16.png・icon32.png・icon48.png・icon128.png | 拡張アイコン | 含む |
+| icons/icon16.png・icon32.png・icon48.png・icon128.png | 拡張機能一覧とツールバーで共用するアイコン。角丸の外側は透過 | 含む |
 | [test.html](test.html) / test.js / test.css | 基本検出・動的追加・誤検出・dialogのテストページ | 含まない |
 | [ad-lab.html](ad-lab.html) / ad-lab.js / ad-lab.css | 全面クリック吸収・降下広告などの広告耐久ラボ | 含まない |
 | tests/ / tools/ / package.json / package-lock.json | 自動テスト、配布用ZIP作成、開発依存 | 含まない |
@@ -271,7 +273,7 @@ html/body/拡張UIは対象外。削除された対象を別要素へ付け替�
 
 [release-files.json](release-files.json)で配布18ファイルを明示。[tools/package-extension.cjs](tools/package-extension.cjs)は展開用の新規ディレクトリ、再現可能なZIP、SHA-256を生成する。開発依存、バックアップ、ラボ、検証画像を含めない。MIT LicenseはCopyright 2026 Tachi。
 
-現行ZIPは `npm run package:extension` で生成する `dist/kokoda-close-button-finder-1.0.0.zip`（dist/ はGit管理外）。SHA-256は生成時に同名の `.sha256` ファイルで確認する。版番号を変えるとZIP名とSHA-256も変わるため、ここには固定値を書かない。
+現行ZIPは `npm run package:extension` で生成する `dist/kokoda-close-button-finder-1.0.1.zip`（dist/ はGit管理外）。SHA-256は生成時に同名の `.sha256` ファイルで確認する。版番号を変えるとZIP名とSHA-256も変わるため、ここには固定値を書かない。
 
 旧2.4.2配布ZIP（`kokoda-close-button-finder-2.4.2.zip`）のSHA-256は次のとおりで、2026-10-13のファイル照合でも一致した。
 
@@ -342,6 +344,6 @@ html/body/拡張UIは対象外。削除された対象を別要素へ付け替�
 5. 強調中に「×を作る」→対象選択→「ここに×を作る」→生成×を押す→Undoで復元、を確認する。
 6. 設定からLEVEL・演出量・判定頻度を調整する。全面クリック吸収やスクロールで降り直す広告はad-lab.htmlで確認できる。
 
-更新は読み込み元の配布ファイルを更新し、拡張を再読み込みしてバージョン1.0.0を確認。設定画面を閉じて開き直し、対象ページも再読み込みする。古いエラー履歴は修正版の再発と区別する。GitHub等から手動導入した版に自動更新機能はない。
+更新は読み込み元の配布ファイルを更新し、拡張を再読み込みしてバージョン 1.0.1 を確認。設定画面を閉じて開き直し、対象ページも再読み込みする。古いエラー履歴は修正版の再発と区別する。GitHub等から手動導入した版に自動更新機能はない。
 
 拡張の設定による「全体OFF」と、Chrome側での拡張無効化・削除は異なる。後者や更新直後に古いページの演出・非表示が残った場合は、そのページを再読み込みする。

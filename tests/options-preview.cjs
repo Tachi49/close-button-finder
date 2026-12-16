@@ -1,5 +1,6 @@
 // Renders the options page with a small runtime-message stub and checks its controls.
 const path = require('node:path');
+const { readFileSync } = require('node:fs');
 const { pathToFileURL } = require('node:url');
 const assert = require('node:assert/strict');
 const { chromium, browserOptions } = require('./browser.cjs');
@@ -14,6 +15,23 @@ const optionsRoot = path.resolve(process.env.KOKODA_EXTENSION_PATH || root);
   });
   try {
     const page = await browser.newPage({ viewport: { width: 900, height: 1000 } });
+    // Chrome uses these PNGs on both the extensions page and the toolbar.
+    const manifest = require(path.join(optionsRoot, 'manifest.json'));
+    assert.deepEqual(manifest.action.default_icon, manifest.icons);
+    for (const [size, file] of Object.entries(manifest.icons)) {
+      const png = readFileSync(path.join(optionsRoot, file)).toString('base64');
+      const pixels = await page.evaluate(async data => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const { width: w, height: h } = image;
+        const ctx = new OffscreenCanvas(w, h).getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const alpha = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+        return [w, h, alpha(0, 0), alpha(w - 1, 0), alpha(0, h - 1), alpha(w - 1, h - 1), alpha(w / 2, h / 2)];
+      }, png);
+      assert.deepEqual(pixels, [+size, +size, 0, 0, 0, 0, 255], file);
+    }
     const errors = [];
     const warnings = [];
     page.on('pageerror', error => errors.push(error.message));

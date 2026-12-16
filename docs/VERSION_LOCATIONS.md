@@ -1,6 +1,6 @@
 # バージョン番号の置き場所一覧
 
-現在の版は **1.0.0**。GitHub の初回配布用に版番号を付け直した。以前の 2.x は開発中の版番号で、公開後の更新を示すものではない。
+現在の版は **1.0.1**。GitHub の初回配布版は 1.0.0。以前の 2.x は開発中の版番号で、公開後の更新を示すものではない。
 
 ## 1. 版を更新するときに変える場所
 
@@ -10,16 +10,16 @@
 
 | ファイル | 対象 | 現在の文言・値 |
 | --- | --- | --- |
-| `manifest.json` | version | `1.0.0` |
-| `package.json` | version | `1.0.0` |
-| `package-lock.json` | version と packages[""].version の2か所 | `1.0.0` |
-| `tests/run-tests.cjs` | manifest.version の期待値 | `1.0.0` |
-| `tests/review-real-extension.cjs` | report.runtime.version の期待値 | `1.0.0` |
-| `CURRENT_SPEC.md` | 対象バージョン、冒頭の説明、配布ZIP、更新後の版確認、仕様確認日 | 1.0.0、`dist/kokoda-close-button-finder-1.0.0.zip` |
-| `docs/MANUAL_CHECK.md` | 見出し、用意するZIP、手順1の更新元と表示確認 | 1.0.0、`kokoda-close-button-finder-1.0.0.zip` |
-| `README.md` | 冒頭の版と説明 | 1.0.0 / Chrome 123以降 / Manifest V3 |
-| `RELEASE_NOTES.md` | 先頭の版、日付、変更点、配布名。次回は新しい節を追加する | 1.0.0、準備日 2026-12-12、`kokoda-close-button-finder-1.0.0.zip` |
-| この文書 | 現在の版とこの表 | 1.0.0 |
+| `manifest.json` | version | `1.0.1` |
+| `package.json` | version | `1.0.1` |
+| `package-lock.json` | version と packages[""].version の2か所 | `1.0.1` |
+| `tests/run-tests.cjs` | manifest.version の期待値 | `1.0.1` |
+| `tests/review-real-extension.cjs` | report.runtime.version の期待値 | `1.0.1` |
+| `CURRENT_SPEC.md` | 対象バージョン、冒頭の説明、配布ZIP、更新後の版確認、仕様確認日 | 1.0.1、`dist/kokoda-close-button-finder-1.0.1.zip` |
+| `docs/MANUAL_CHECK.md` | 見出し、用意するZIP、手順1の更新元と表示確認 | 1.0.1、`kokoda-close-button-finder-1.0.1.zip` |
+| `README.md` | 冒頭の版と説明 | 1.0.1 / Chrome 123以降 / Manifest V3 |
+| `RELEASE_NOTES.md` | 先頭の版、日付、変更点、配布名。次回は新しい節を追加する | 1.0.1、準備日 2026-12-16、`kokoda-close-button-finder-1.0.1.zip` |
+| この文書 | 現在の版とこの表 | 1.0.1 |
 
 ### 1.2 自動で変わる場所
 

@@ -51,7 +51,7 @@ let profile;
     const loaded = await cdp.send('Extensions.loadUnpacked', {path:root});
     const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker', {timeout:12000});
     report.runtime = await worker.evaluate(() => ({version:chrome.runtime.getManifest().version,id:chrome.runtime.id}));
-    assert.equal(report.runtime.version, '1.0.0');
+    assert.equal(report.runtime.version, '1.0.1');
     const page = context.pages()[0];
     page.setDefaultTimeout(7000);
     page.on('pageerror', error => report.errors.push(error.message));
